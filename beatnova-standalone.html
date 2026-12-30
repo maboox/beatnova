@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -320,7 +320,7 @@ hostLeft:'میزبان از اتاق رفت.',p2pFail:'کتابخانه‌ی چ�
 taps:'ضربه',calibTitle:'کالیبره کردن تأخیر صدا',calibHow:'هدفونت را همان‌طور که بازی می‌کنی بگذار. با شنیدن هر کلیک روی کادر بزن (یا Space) — فقط گوش کن، به توپ نگاه نکن. ۲۴ کلیک.',early:'زود',late:'دیر',calStart:'شروع',calApply:'ذخیره',calFine:'تنظیم دقیق با چشم: آن‌قدر جابه‌جا کن تا توپ دقیقاً همراه کلیک روی خط بنشیند',calPreview:'پخش آزمایشی کلیک',calResult:'تأخیر صدای تو',calNeed:'ضربه‌ها کم بود؛ دوباره امتحان کن و روی هر کلیک بزن.',calSaved:'ذخیره شد — از حالا در همه‌ی آهنگ‌ها اعمال می‌شود.',del:'حذف',p1:'بازیکن ۱',p2:'بازیکن ۲',ranking:'رتبه‌بندی',sent:'آهنگ برای همه فرستاده شد',songFailed:'باختی',reached:'پیشرفت',failedTag:'باخت',levelUp:'STREAK x'}
 };
 const store={get(k,d){try{const v=localStorage.getItem('bn_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bn_'+k,JSON.stringify(v))}catch(e){}}};
-const S=Object.assign({lang:(navigator.language||'').startsWith('en')?'en':'fa',speed:1.0,latency:0,volume:85,hitsound:true,hideYt:false,lowFx:false,shake:true,fail:'health',name:''},store.get('settings',{}));
+const S=Object.assign({lang:'en',speed:1.0,latency:0,volume:85,hitsound:true,hideYt:false,lowFx:false,shake:true,fail:'health',name:''},store.get('settings',{}));
 const saveS=()=>store.set('settings',S);
 const t=k=>(I18N[S.lang]&&I18N[S.lang][k])||I18N.en[k]||k;
 function applyLang(){

@@ -162,6 +162,9 @@ input[type=range]{padding:0;accent-color:var(--tc)}input[type=checkbox]{width:au
       <div class="note" id="tapInfo"></div>
       <div class="row"><button class="btn sm alt" id="tapReset" data-i="reset"></button><button class="btn sm alt" id="tapStop" data-i="stop"></button></div>
     </div>
+    <div class="row"><button class="btn sm" id="listenBtn" data-i="listen"></button></div>
+    <div id="listenInfo" class="note"></div>
+    <p class="note" data-i="listenNote"></p>
     <p class="note" data-i="bpmNote"></p>
     <label data-i="mySongs"></label><div class="list" id="mySongs"></div>
   </div>
@@ -274,7 +277,7 @@ howto:'Hit the tiles as they land on the PERFECT bar. Tap, hold long tiles, swip
 chooseSong:'Choose a song',tDemo:'Demo',tYt:'YouTube',tFile:'My music',demoNote:'A synth track composed on the fly — every tile is a real note in the music. Perfect for a first run.',
 fileProto:'YouTube refuses to play from a file:// page (error 153). Open the game via GitHub Pages or a local server (python -m http.server). Demo and My music work everywhere.',
 ytLink:'YouTube link',load:'Load',offsetMs:'First-beat offset (ms)',tapTempo:'Tap tempo',metro:'Click track',tapHere:'TAP on every beat (or Space)',reset:'Reset',stop:'Stop',
-bpmNote:'Browsers can\'t read YouTube\'s audio, so tiles follow the song\'s BPM and first-beat offset. Tap along while it plays, then turn on Click track to check it lines up. For charts built from the actual music, use My music.',
+listen:'🎧 Listen & sync to the song',listenStop:'■ Stop listening & build chart',listening:'Listening…',listenOk:'Synced to the real music',listenForget:'forget',listenShort:'Listen to at least 15 seconds.',listenSilent:'No sound was captured. Tick “Share tab audio” and keep the volume up.',listenNoAudio:'No audio in the share. Pick this tab and tick “Share tab audio”.',listenDenied:'Sharing was cancelled.',listenNo:'This browser can’t capture tab audio. Use Chrome or Edge on a computer, or the My music tab.',listenNote:'Best result: press “Listen & sync”, choose THIS tab and tick “Share tab audio”. BeatNova hears the song once (let it play to the end, or stop early) and places tiles on the real beats, kicks and melody. Desktop Chrome/Edge.',bpmNote:'Browsers can\'t read YouTube\'s audio, so tiles follow the song\'s BPM and first-beat offset. Tap along while it plays, then turn on Click track to check it lines up. For charts built from the actual music, use My music.',
 mySongs:'My songs',fileNote:'Pick an audio file from your device. BeatNova tracks the beat (onset envelope + dynamic-programming beat tracker), finds the bar downbeats, and places tiles on real hits, following the melody\'s contour. Nothing leaves your device.',
 syncFix:'Fine sync (if tiles feel early/late)',previewBeats:'Preview with click on beats',detected:'Detected',
 difficulty:'Difficulty',easy:'Easy',normal:'Normal',hard:'Hard',extreme:'Extreme',lanes:'Lanes',seed:'Chart seed',back:'Back',share:'Share link',play:'Play',useInRoom:'Use in room',
@@ -297,7 +300,7 @@ howto:'وقتی کاشی روی نوار PERFECT نشست بزن. کاشی بل�
 chooseSong:'انتخاب آهنگ',tDemo:'دمو',tYt:'یوتیوب',tFile:'موسیقی من',demoNote:'آهنگی سینتی که همان لحظه ساخته می‌شود؛ هر کاشی یک نت واقعی آهنگ است. برای شروع عالی است.',
 fileProto:'یوتیوب از صفحه‌ی file:// پخش نمی‌کند (خطای 153). بازی را از GitHub Pages یا سرور محلی باز کن (python -m http.server). دمو و «موسیقی من» همه‌جا کار می‌کنند.',
 ytLink:'لینک یوتیوب',load:'بارگذاری',offsetMs:'آفست اولین ضرب (میلی‌ثانیه)',tapTempo:'گرفتن تمپو',metro:'صدای مترونوم',tapHere:'روی هر ضرب بزن (یا Space)',reset:'از نو',stop:'توقف',
-bpmNote:'مرورگر اجازه نمی‌دهد صدای یوتیوب خوانده شود، پس کاشی‌ها از BPM و آفست اولین ضرب ساخته می‌شوند. همراه آهنگ ضرب بگیر و با «صدای مترونوم» چک کن. برای نقشه‌ای که از خود موسیقی ساخته شود، «موسیقی من» را انتخاب کن.',
+listen:'🎧 گوش دادن و همگام‌سازی با آهنگ',listenStop:'■ پایان گوش دادن و ساخت نقشه',listening:'در حال گوش دادن…',listenOk:'با موسیقی واقعی همگام شد',listenForget:'پاک کردن',listenShort:'دست‌کم ۱۵ ثانیه گوش بده.',listenSilent:'صدایی گرفته نشد. تیک «Share tab audio» را بزن و صدا را کم نکن.',listenNoAudio:'صدا در اشتراک‌گذاری نبود. همین تب را انتخاب کن و تیک «Share tab audio» را بزن.',listenDenied:'اشتراک‌گذاری لغو شد.',listenNo:'این مرورگر نمی‌تواند صدای تب را بگیرد. از کروم یا اج روی کامپیوتر استفاده کن، یا از بخش «موسیقی من».',listenNote:'بهترین نتیجه: «گوش دادن و همگام‌سازی» را بزن، همین تب را انتخاب کن و تیک «Share tab audio» را بزن. بیت‌نوا یک بار آهنگ را می‌شنود (تا آخر پخش شود یا زودتر متوقفش کن) و کاشی‌ها را روی ضرب‌ها، ضربه‌ها و ملودی واقعی می‌گذارد. کروم/اج روی کامپیوتر.',bpmNote:'مرورگر اجازه نمی‌دهد صدای یوتیوب خوانده شود، پس کاشی‌ها از BPM و آفست اولین ضرب ساخته می‌شوند. همراه آهنگ ضرب بگیر و با «صدای مترونوم» چک کن. برای نقشه‌ای که از خود موسیقی ساخته شود، «موسیقی من» را انتخاب کن.',
 mySongs:'آهنگ‌های من',fileNote:'یک فایل صوتی از دستگاهت انتخاب کن. بیت‌نوا ضرب آهنگ را دنبال می‌کند (منحنی ضربه + ردیاب ضرب با برنامه‌ریزی پویا)، ضرب اول میزان‌ها را پیدا می‌کند و کاشی‌ها را روی ضربه‌های واقعی و هم‌جهت با ملودی می‌چیند. فایل از دستگاهت خارج نمی‌شود.',
 syncFix:'تنظیم دقیق هماهنگی (اگر کاشی‌ها زود/دیر هستند)',previewBeats:'پیش‌نمایش با صدای ضرب',detected:'تشخیص داده شد',
 difficulty:'سختی',easy:'آسان',normal:'معمولی',hard:'سخت',extreme:'خیلی سخت',lanes:'تعداد خط',seed:'کد نقشه',back:'بازگشت',share:'لینک اشتراک',play:'شروع',useInRoom:'استفاده در اتاق',
@@ -458,17 +461,17 @@ class YTSource{
 
 /* ---------------- chart: procedural from BPM ---------------- */
 const DIFF={
-  easy:{sub:1,dens:.95,hold:.16,swipe:.10,chord:0,burst:0,minGap:.4,multCap:2},
-  normal:{sub:2,dens:.95,hold:.15,swipe:.14,chord:.03,burst:0,minGap:.22,multCap:3},
-  hard:{sub:2,dens:1.25,hold:.13,swipe:.18,chord:.08,burst:.3,minGap:.14,multCap:4},
-  extreme:{sub:4,dens:1.05,hold:.12,swipe:.22,chord:.14,burst:.45,minGap:.1,multCap:5}};
+  easy:{sub:1,dens:1.15,hold:.12,swipe:.10,chord:0,burst:0,minGap:.36,multCap:2},
+  normal:{sub:2,dens:1.3,hold:.1,swipe:.14,chord:.04,burst:.12,minGap:.2,multCap:3},
+  hard:{sub:2,dens:1.6,hold:.1,swipe:.18,chord:.09,burst:.35,minGap:.13,multCap:4},
+  extreme:{sub:4,dens:1.25,hold:.1,swipe:.22,chord:.14,burst:.5,minGap:.09,multCap:5}};
 const DIRS=['up','down','left','right'];
 function genChart({bpm,offset=0,duration,seed=1,diff='normal',lanes=3,startAfter=2.6}){
   const R=rng(seed*7919+hashStr(diff)+lanes),D=DIFF[diff]||DIFF.normal,beat=60/bpm,notes=[];
   let k0=Math.ceil((startAfter-offset)/beat);k0=Math.ceil(k0/4)*4;if(k0<0)k0=0;
   const endT=duration-1.6,laneBusy=new Array(lanes).fill(-9),laneLast=new Array(lanes).fill(-9);
   let globalBusy=-9,last=-9,lastLane=Math.floor(R()*lanes),dirMode=1;
-  const secInt=[];for(let i=0;i<64;i++){const base=[.55,.8,1,.75,.42,.9,1,.85][i%8];secInt.push(clamp(base+(R()-.5)*.2,.3,1.05))}
+  const secInt=[];for(let i=0;i<64;i++){const base=[.78,.92,1,.88,.62,.95,1,.92][i%8];secInt.push(clamp(base+(R()-.5)*.16,.5,1.05))}
   const pickLane=(tm,mode)=>{
     let cand=[];for(let l=0;l<lanes;l++)if(laneBusy[l]<tm-.01&&tm-laneLast[l]>=Math.max(D.minGap,.11))cand.push(l);
     if(!cand.length)return -1;
@@ -804,7 +807,10 @@ async function prepareSong(cfg,onP){
   if(cfg.src==='yt'){
     if(!curYt||curYt.id!==cfg.id){if(curYt)curYt.destroy();curYt=new YTSource(cfg.id)}
     await curYt.prepare(onP);
-    const chart=genChart({bpm:cfg.bpm,offset:(cfg.offset||0)/1000,duration:curYt.duration||cfg.duration||180,seed:cfg.seed,diff:cfg.diff,lanes:cfg.lanes});
+    const dur=curYt.duration||cfg.duration||180;let chart=null;
+    if(cfg.chart)chart=unpackChart(cfg.chart,dur);
+    else{const rec=await getYtAn(cfg.id);if(rec)chart=ytChartFromAn(rec,cfg,dur)}
+    if(!chart)chart=genChart({bpm:cfg.bpm,offset:(cfg.offset||0)/1000,duration:dur,seed:cfg.seed,diff:cfg.diff,lanes:cfg.lanes});
     return{source:curYt,chart,title:curYt.title||cfg.title||cfg.id,sub:'YouTube',theme:cfg.id,art:`https://i.ytimg.com/vi/${cfg.id}/hqdefault.jpg`};
   }
   throw new Error('bad source');
@@ -1311,7 +1317,7 @@ async function loadWithScreen(cfg,label){
 $('#loadCancel').onclick=()=>{loadAbort=true;show(screenStack[screenStack.length-2]||'menu')};
 $('#playBtn').onclick=async()=>{
   getAC();stopTap();stopFilePreview();const cfg=cfgFromUI();if(!validCfg(cfg))return;
-  if(setupCtx==='online'){Net.hostSetSong(cfg);show('lobby');return}
+  if(setupCtx==='online'){if(cfg.src==='yt'&&ytAnMem.get(cfg.id)&&curYt&&curYt.id===cfg.id){cfg.chart=packChart(ytChartFromAn(ytAnMem.get(cfg.id),cfg,curYt.duration||0))}Net.hostSetSong(cfg);show('lobby');return}
   if(cfg.src==='yt')saveMySong(cfg);
   try{
     const label=cfg.src==='yt'?t('ytBuffering'):cfg.src==='file'?t('analysing'):t('synth');
@@ -1325,7 +1331,7 @@ $('#ytLoad').onclick=async()=>{
   $('#ytInfo').textContent=t('loading');
   try{if(curYt&&curYt.id!==id){curYt.destroy();curYt=null}if(!curYt)curYt=new YTSource(id);if(!curYt.player)await curYt.create();
     const ms=store.get('songs',[]).find(s=>s.id===id);if(ms){$('#bpm').value=ms.bpm;$('#offs').value=ms.offset}
-    $('#ytInfo').innerHTML=`<b>${esc(curYt.title||id)}</b> · <span class="ltr">${fmtTime(curYt.duration)}</span>`;
+    $('#ytInfo').innerHTML=`<b>${esc(curYt.title||id)}</b> · <span class="ltr">${fmtTime(curYt.duration)}</span>`;$('#listenInfo').textContent='';showYtSync(id);
   }catch(err){$('#ytInfo').textContent=err.code!=null?ytErrMsg(err.code):String(err.message||err)}
 };
 $('#half').onclick=()=>{$('#bpm').value=(+$('#bpm').value/2).toFixed(2)};
@@ -1390,6 +1396,74 @@ setInterval(()=>{
   const bpm=+$('#bpm').value,off=(+$('#offs').value||0)/1000;if(!(bpm>30))return;const beat=60/bpm,tm=curYt.time()-S.latency/1000;
   const k=Math.ceil((tm-off)/beat),nb=off+k*beat;if(nb!==metroNext&&nb-tm<.03){metroNext=nb;sfx('tick')}
 },8);
+/* ---------------- listen & sync: capture this tab's audio while the YouTube song plays, then analyse it like an uploaded file ---------------- */
+const ytAnMem=new Map();
+const idb={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const r=indexedDB.open('beatnova',1);r.onupgradeneeded=()=>r.result.createObjectStore('yt');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+  async get(k){try{const db=await this.open();return await new Promise(res=>{const q=db.transaction('yt').objectStore('yt').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}},
+  async put(k,v){try{const db=await this.open();db.transaction('yt','readwrite').objectStore('yt').put(v,k)}catch(e){}}};
+async function getYtAn(id){if(ytAnMem.has(id))return ytAnMem.get(id);const v=await idb.get(id);if(v)ytAnMem.set(id,v);return v}
+function ytChartFromAn(rec,cfg,duration){
+  const an=rec.an,sh=rec.t0,c=chartFromBeats(an,cfg.diff,cfg.lanes,cfg.seed);
+  let notes=c.notes.map(n=>{const m=Object.assign({},n);m.t=+(n.t+sh).toFixed(4);if(n.end!=null)m.end=+(n.end+sh).toFixed(4);return m}).filter(n=>n.t>2.2);
+  const covered=rec.until,off=(an.beats[0]||0)+sh;
+  if(duration&&covered<duration-6){ // past the part that was heard: keep going with a tempo-locked chart
+    const rest=genChart({bpm:an.bpm,offset:off,duration,seed:cfg.seed,diff:cfg.diff,lanes:cfg.lanes,startAfter:covered+.4});
+    notes=notes.filter(n=>(n.end||n.t)<covered).concat(rest.notes);
+  }
+  const ch=finishChart(notes,an.bpm,off,duration||covered);ch.beats=an.beats.map(b=>b+sh);return ch;
+}
+const packChart=ch=>ch.notes.map(n=>[n.t,n.lane,n.type==='hold'?1:n.type==='swipe'?2:0,n.type==='hold'?n.end:n.type==='swipe'?n.dir:0]);
+function unpackChart(arr,duration){
+  const notes=arr.map(a=>{const n={t:a[0],lane:a[1],type:a[2]===1?'hold':a[2]===2?'swipe':'tap'};if(a[2]===1)n.end=a[3];if(a[2]===2)n.dir=a[3];return n});
+  const d=notes.length>1?notes[notes.length-1].t-notes[0].t:60;return finishChart(notes,120,0,duration||d+4);
+}
+const Listen={on:false};
+$('#listenBtn').onclick=async()=>{
+  if(Listen.on){finishListen();return}
+  getAC();const id=parseYt($('#ytUrl').value);if(!id){toast(t('needYt'));return}
+  if(!curYt||curYt.id!==id||!curYt.player){await $('#ytLoad').onclick();if(!curYt||!curYt.player)return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){toast(t('listenNo'),6000);return}
+  let stream;
+  try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:'include',systemAudio:'include',surfaceSwitching:'exclude'})}catch(e){toast(t('listenDenied'),4000);return}
+  const at=stream.getAudioTracks()[0];
+  if(!at){stream.getTracks().forEach(x=>x.stop());toast(t('listenNoAudio'),6500);return}
+  stopTap();
+  const ac=getAC(),src=ac.createMediaStreamSource(new MediaStream([at])),sp=ac.createScriptProcessor(4096,1,1),mute=ac.createGain();mute.gain.value=0;
+  Object.assign(Listen,{on:true,id,stream,src,sp,mute,chunks:[],n:0,pairs:[],sr:ac.sampleRate});
+  sp.onaudioprocess=e=>{if(!Listen.on||!curYt||!curYt.player)return;if(curYt.player.getPlayerState()!==1)return;const d=e.inputBuffer.getChannelData(0);
+    Listen.chunks.push(new Float32Array(d));Listen.n+=d.length;Listen.pairs.push(curYt.time()-Listen.n/Listen.sr)};
+  src.connect(sp);sp.connect(mute);mute.connect(ac.destination);
+  at.onended=()=>{if(Listen.on)finishListen()};
+  const p=curYt.player;p.unMute();p.setVolume(Math.max(S.volume,70));p.seekTo(0,true);p.playVideo();curYt.off=null;
+  $('#listenBtn').textContent=t('listenStop');
+  Listen.iv=setInterval(()=>{if(!Listen.on)return;$('#listenInfo').textContent=`${t('listening')} ${fmtTime(Listen.n/Listen.sr)} / ${fmtTime(curYt.duration||0)}`;
+    if(curYt.ended||(curYt.duration&&curYt.player.getCurrentTime()>=curYt.duration-.6))finishListen()},250);
+};
+async function finishListen(){
+  if(!Listen.on)return;Listen.on=false;clearInterval(Listen.iv);
+  try{Listen.sp.disconnect();Listen.src.disconnect();Listen.mute.disconnect()}catch(e){}
+  Listen.stream.getTracks().forEach(x=>x.stop());
+  try{curYt.player.pauseVideo()}catch(e){}
+  $('#listenBtn').textContent=t('listen');
+  const secs=Listen.n/Listen.sr;
+  if(secs<15){Listen.chunks=[];$('#listenInfo').textContent=t('listenShort');return}
+  let peak=0;for(const c of Listen.chunks)for(let i=0;i<c.length;i+=32){const v=Math.abs(c[i]);if(v>peak)peak=v}
+  if(peak<.002){Listen.chunks=[];$('#listenInfo').textContent=t('listenSilent');return}
+  const buf=getAC().createBuffer(1,Listen.n,Listen.sr),ch=buf.getChannelData(0);let o=0;for(const c of Listen.chunks){ch.set(c,o);o+=c.length}Listen.chunks=[];
+  const pr=Listen.pairs.slice(Math.min(8,Listen.pairs.length>>2)).sort((a,b)=>a-b);const t0=pr[pr.length>>1]-.03; // video time of the first captured sample
+  $('#listenInfo').textContent=t('analysing');
+  try{
+    const an=await analyseBuffer(buf,v=>{$('#listenInfo').textContent=`${t('analysing')} ${(v*100|0)}%`});
+    if(!an.beats||an.beats.length<8)throw new Error('few beats');
+    const rec={an,t0,until:t0+secs,at:Date.now()};ytAnMem.set(Listen.id,rec);idb.put(Listen.id,rec);
+    const beat=60/an.bpm,off=((((an.beats[0]||0)+t0)%beat)+beat)%beat;
+    $('#bpm').value=an.bpm.toFixed(2);$('#offs').value=Math.round(off*1000);
+    showYtSync(Listen.id);
+  }catch(err){console.error(err);$('#listenInfo').textContent=String(err.message||err)}
+}
+function showYtSync(id){getYtAn(id).then(r=>{if(!r||parseYt($('#ytUrl').value)!==id)return;
+  $('#listenInfo').innerHTML=`✓ ${t('listenOk')} · <span class="ltr">${Math.round(r.an.bpm)} BPM · ${fmtTime(r.until-r.t0)}</span> · <a href="#" id="listenDel">${t('listenForget')}</a>`;
+  $('#listenDel').onclick=e=>{e.preventDefault();ytAnMem.delete(id);idb.put(id,null);$('#listenInfo').textContent=''}})}
 /* ---------------- networking (Trystero, serverless P2P) ---------------- */
 async function loadTrystero(){
   const imp=u=>Promise.race([import(u),sleep(15000).then(()=>{throw new Error('timeout '+u)})]);

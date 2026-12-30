@@ -2,6 +2,12 @@
 
 **▶️ Play / بازی کن: https://maboox.github.io/beatnova/**
 
+<p align="center">
+  <img src="docs/beatnova-1.jpg" alt="beatnova-1" width="260">
+  <img src="docs/beatnova-2.jpg" alt="beatnova-2" width="260">
+</p>
+
+
 A Beatstar-style rhythm game that runs entirely on GitHub Pages: solo, 2 players on one device, and serverless online multiplayer (WebRTC, up to 8 players). Bilingual: فارسی / English.
 
 بازی ریتمیک به سبک Beatstar که کاملاً روی GitHub Pages اجرا می‌شود: تک‌نفره، دونفره روی یک دستگاه، و چندنفره‌ی آنلاین بدون سرور (WebRTC، تا ۸ نفر). دوزبانه: فارسی / انگلیسی.
@@ -25,6 +31,7 @@ A Beatstar-style rhythm game that runs entirely on GitHub Pages: solo, 2 players
 
 ### حالت‌های آهنگ
 - **دمو:** آهنگ سینتی که همان لحظه ساخته می‌شود؛ هر کاشی یک نت واقعی است.
+- **یوتیوب + «گوش دادن و همگام‌سازی» (جدید):** روی کامپیوتر (کروم/اج) دکمه‌ی 🎧 را بزن، همین تب را با تیک «Share tab audio» به اشتراک بگذار؛ بازی یک بار آهنگ را می‌شنود و با همان تحلیل «موسیقی من» کاشی‌ها را روی ضرب‌ها و ضربه‌های واقعی می‌گذارد (نتیجه در مرورگر ذخیره می‌شود و در اتاق آنلاین برای همه فرستاده می‌شود).
 - **یوتیوب:** آهنگ از پخش‌کننده‌ی رسمی یوتیوب پخش می‌شود و قبل از شروع ۴۵ ثانیه‌ی اول بافر می‌شود. مرورگر اجازه‌ی خواندن صدای یوتیوب را نمی‌دهد، پس نقشه از روی **BPM + آفست اولین ضرب** ساخته می‌شود («گرفتن تمپو» و «صدای مترونوم» برای تنظیم دقیق). آهنگ‌ها در «آهنگ‌های من» ذخیره می‌شوند و با «لینک اشتراک» قابل ارسال‌اند.
 - **موسیقی من:** فایل صوتی روی خود دستگاه تحلیل می‌شود: جداسازی ضربه‌ها از ملودی (HPSS)، منحنی ضربه به روش SuperFlux، تمپو با autocorrelation، ردیاب ضرب با برنامه‌ریزی پویا (روش Ellis)، تشخیص ضرب اول میزان از باند بم. کاشی‌ها فقط روی ضرب‌ها و ضربه‌های واقعی می‌نشینند و جهت حرکتشان از ملودی پیروی می‌کند. اگر حس کردی کمی زود/دیر است، «تنظیم دقیق» و «پیش‌نمایش با صدای ضرب» را داری.
 
@@ -62,6 +69,7 @@ Settings → Calibrate audio delay: tap on 24 clicks with your usual headphones;
 
 ### Song sources
 - **Demo** — procedurally composed synth track; every tile is a real note.
+- **YouTube + Listen & sync (new)** — on desktop Chrome/Edge press 🎧, share this tab with “Share tab audio”; BeatNova hears the song once and charts it with the same on-device analysis as My music (real beats, kicks and melody). Saved in the browser and sent to everyone in an online room.
 - **YouTube** — official IFrame player, first 45 s buffered before start. Browsers can't read YouTube audio, so charts come from **BPM + first-beat offset** (Tap tempo + Click track help you dial it in). Saved to *My songs*; *Share link* sends the exact chart.
 - **My music** — on-device analysis: mel-spectral onset envelope, autocorrelation tempo, harmonic/percussive separation (median-filter HPSS), SuperFlux-style onsets, Ellis dynamic-programming beat tracker, low-band downbeat detection, off-grid strong hits for syncopation, holds that follow sustained harmonic notes. Tiles land only on tracked beats and real hits, lanes follow the melody contour. Fine-sync nudge and a beat-click preview included.
 
